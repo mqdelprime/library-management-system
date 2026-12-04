@@ -1,26 +1,99 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* 暖黑底 + 香槟金 + 米白：低饱和、有温度的克制配色 */
+  --background: #0a0908;
+  --foreground: #f2ede3;
+  --gold: #c3a978;
+  --gold-soft: #d4bb8c;
+  --gold-dim: #8f7b54;
+  --panel: #121110;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
+  --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, "Times New Roman", serif;
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* 衬线展示字体：标题、品牌、数字，立刻拉开与普通后台的差距 */
+.font-display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+}
+
+/* 极细分隔线，替代卡片阴影 */
+.hairline { border-color: rgba(195, 169, 120, 0.18); }
+
+/* 紧密排列的导航方块：默认黑底金字，当前页金底黑字 */
+.nav-blocks { display: flex; align-items: center; }
+.nav-block {
+  display: flex;
+  flex: 1 1 0;
+  height: 40px;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  border-left: 1px solid rgba(195, 169, 120, 0.28);
+  padding: 0 12px;
+  background: var(--background);
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+.nav-block:last-child { border-right: 1px solid rgba(195, 169, 120, 0.28); }
+.nav-block:hover { background: rgba(195, 169, 120, 0.12); color: var(--gold-soft); }
+.nav-block[data-active="true"] {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--background);
+}
+.nav-block[data-active="true"]:hover { background: var(--gold-soft); color: var(--background); }
+
+/* 全局按钮语言：描边金字，悬停/提交时反转为金底黑字 */
+.gold-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(195, 169, 120, 0.48);
+  background: transparent;
+  color: var(--gold);
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+.gold-action:hover,
+.gold-action:focus-visible {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--background);
+}
+
+::selection { background: var(--gold); color: #0a0908; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #0a0908; }
+::-webkit-scrollbar-thumb { background: #3a352d; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #5a5140; }
+
+input, select, textarea { color-scheme: dark; }
+
+/* 系统开启“减少动态效果”时，保留视觉层级但去掉过渡动画 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }

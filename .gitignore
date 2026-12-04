@@ -33,9 +33,18 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
+# local database & backups (数据文件不入库)
+/data/
+/backups/
+
 # vercel
 .vercel
 
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# 本地工作记录与原始大图（不入库）
+/.workbuddy/
+/img/
+*.bak

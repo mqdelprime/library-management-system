@@ -23,7 +23,7 @@ export default function ImportPage({ searchParams }: { searchParams: Promise<{ e
         <Suspense fallback={null}><Notice searchParams={searchParams} /></Suspense>
 
         <div className="rounded-md border border-white/10 bg-[#121110] p-7">
-          <form action={importBooks} encType="multipart/form-data">
+          <form action={importBooks}>
             <label className="block text-sm font-medium text-[#e6e0d4]" htmlFor="file">选择 CSV 文件</label>
             <input
               id="file" name="file" type="file" accept=".csv,text/csv" required

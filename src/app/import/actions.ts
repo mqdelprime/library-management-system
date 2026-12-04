@@ -2,18 +2,23 @@
 
 import { revalidateLibrary } from "@/lib/revalidate";
 import { redirect } from "next/navigation";
-import { eq, sql } from "drizzle-orm";
+import { eq, like, sql } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { bookCopies, books, categories } from "@/lib/db/schema";
 
 type ImportResult = { created: number; copiesAdded: number; skipped: { line: number; reason: string }[] };
 
-// 条码序号：取当前最大条码尾号 +1
+// 与 seed-pg.mjs、接口文档示例保持一致；导入只生成这一套前缀。
+const BARCODE_PREFIX = "TS2024";
+
+// 条码序号：只统计同一前缀的条码，并按数字而非字符串比较。
+// 之前用 max(barcode) 字符串排序，会被 TS2025 系列干扰，生成已存在的 TS2024 号码。
 async function nextBarcodeSeq(): Promise<number> {
-  const rows = await db.select({ max: sql<string>`max(${bookCopies.barcode})` }).from(bookCopies);
-  const max = rows[0]?.max;
-  if (!max) return 1;
-  return (Number(String(max).slice(-6)) || 0) + 1;
+  const rows = await db
+    .select({ max: sql<number | null>`max(right(${bookCopies.barcode}, 6)::int)` })
+    .from(bookCopies)
+    .where(like(bookCopies.barcode, `${BARCODE_PREFIX}%`));
+  return Number(rows[0]?.max ?? 0) + 1;
 }
 
 export async function importBooks(formData: FormData) {
@@ -36,7 +41,8 @@ export async function importBooks(formData: FormData) {
   let seq = await nextBarcodeSeq();
 
   // 全部行在一个事务内：单行失败跳过，其余正常提交
-  await db.transaction(async (tx) => {
+  try {
+    await db.transaction(async (tx) => {
     for (let i = 1; i < lines.length; i++) {
       const cells = lines[i].split(",").map((c) => c.trim());
       const row: Record<string, string> = {};
@@ -75,7 +81,7 @@ export async function importBooks(formData: FormData) {
       }
 
       for (let c = 0; c < copies; c++) {
-        const barcode = `TS2024${String(seq++).padStart(6, "0")}`;
+        const barcode = `${BARCODE_PREFIX}${String(seq++).padStart(6, "0")}`;
         await tx.insert(bookCopies).values({
           bookId, barcode,
           copyNumber: `/${(existing?.totalCopies ?? 0) + c + 1}`,
@@ -91,7 +97,11 @@ export async function importBooks(formData: FormData) {
         })
         .where(eq(books.id, bookId));
     }
-  });
+    });
+  } catch (error) {
+    console.error("新书入库导入失败", error);
+    redirect("/import?error=导入失败，请检查 CSV 内容后重试；若反复出现请联系管理员");
+  }
 
   revalidateLibrary();
   const summary = encodeURIComponent(

@@ -1,0 +1,46 @@
+<Slide style={{ background: '#FFFFFF', padding: 0 }} notes="自助借还机是外部设备，不能走网页的 Server Actions，所以单独提供 HTTP API。一共五个接口：查读者、查图书、借书、还书，以及取书统一入口 checkout。认证方式是在请求头带 x-kiosk-token，不匹配直接返回 401。重点讲 checkout：它是我们刻意设计的统一出口。读者扫条码后，系统先判断这一册有没有预约：有预约就把预约记录流转为在借，因为库存已经在预约时扣锁了，这里绝不重复扣；没有预约就直接借出在架单册，对应管理员线下找书的场景。这样网页和自助机走的是同一套存储过程，业务规则不会分裂。要说明的限制是：课程项目用固定 token 演示，真实场景需要设备证书或动态令牌。接口文档在 /api-docs 页面，不需要登录也能看。">
+  <Box style={{ width: '100%', height: 80, background: '#1E4FA8', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 60, paddingRight: 60 }}>
+    <Text style={{ fontSize: 17, color: '#FFFFFF', fontWeight: 'bold', letterSpacing: 1 }}>04　接口与验证</Text>
+    <Text style={{ fontSize: 14, color: '#E8EFF8' }}>12 / 16</Text>
+  </Box>
+  <Box style={{ width: '100%', height: 580, background: '#F7F9FC', paddingLeft: 60, paddingRight: 60, paddingTop: 28, paddingBottom: 24, flexDirection: 'column' }}>
+    <Text style={{ fontSize: 34, color: '#1A2230', fontWeight: 'bold' }}>自助借还机 API：5 个接口，1 个统一出口</Text>
+    <Box style={{ width: 1160, height: 2, background: '#1E4FA8', marginTop: 10, marginBottom: 16 }} />
+    <Box style={{ height: 268, flexDirection: 'row', gap: 14 }}>
+      <Box style={{ width: 700, height: 268, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 6, padding: 14, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 19, color: '#0E3F8C', fontWeight: 'bold' }}>接口清单（请求头 x-kiosk-token）</Text>
+        <Box style={{ height: 8 }} />
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.5 }}>GET　/api/kiosk/reader　　刷卡查读者与未还记录</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.5 }}>GET　/api/kiosk/book　　 扫码查图书与单册状态</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.5 }}>POST /api/kiosk/borrow　 自助借书</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.5 }}>POST /api/kiosk/return　 自助还书</Text>
+        <Text style={{ fontSize: 17, color: '#0E3F8C', fontWeight: 'bold', lineHeight: 1.5 }}>POST /api/kiosk/checkout 取书统一入口</Text>
+        <Box style={{ marginTop: 'auto', height: 34, background: '#E8EFF8', borderRadius: 4, justifyContent: 'center', paddingLeft: 10 }}>
+          <Text style={{ fontSize: 16, color: '#0E3F8C', fontWeight: 'bold' }}>无 token → 401；参数缺失 → 400</Text>
+        </Box>
+      </Box>
+      <Box style={{ width: 446, height: 268, background: '#FFFFFF', border: '2px solid #1E4FA8', borderRadius: 6, padding: 16, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 19, color: '#0E3F8C', fontWeight: 'bold' }}>checkout 的判断逻辑</Text>
+        <Box style={{ height: 10 }} />
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.45 }}>扫条码 → 查该册是否有预约</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.45 }}>有预约 → 预约流转在借，不重复扣库存</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.45 }}>无预约 → 直接借出在架单册</Text>
+        <Box style={{ marginTop: 'auto', height: 40, background: '#1E4FA8', borderRadius: 4, justifyContent: 'center', paddingLeft: 10 }}>
+          <Text style={{ fontSize: 16, color: '#FFFFFF', fontWeight: 'bold' }}>网页与自助机共用存储过程</Text>
+        </Box>
+      </Box>
+    </Box>
+    <Box style={{ height: 114, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 6, marginTop: 14, padding: 14, flexDirection: 'column', gap: 6 }}>
+      <Text style={{ fontSize: 20, color: '#1A2230', fontWeight: 'bold' }}>为什么单独做一个统一出口？</Text>
+      <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.35 }}>网页借还和自助机借还如果各写一套 SQL，规则迟早会分叉；统一走 CALL 后，校验、库存和单册状态只有一处定义。</Text>
+      <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.35 }}>接口文档放在 /api-docs，公开可看，方便外部设备对接。</Text>
+    </Box>
+    <Box style={{ height: 50, background: '#FFF4F3', border: '1px solid #D9534F', borderRadius: 4, marginTop: 10, justifyContent: 'center', paddingLeft: 22 }}>
+      <Text style={{ fontSize: 16, color: '#B03A36', fontWeight: 'bold' }}>已知限制：课程项目用固定 token 演示；真实场景应改用设备证书或动态令牌。</Text>
+    </Box>
+  </Box>
+  <Box style={{ width: '100%', height: 60, background: '#FFFFFF', borderTop: '1px solid #D6DCE5', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 60, paddingRight: 60 }}>
+    <Text style={{ fontSize: 14, color: '#4A5568' }}>图书馆管理系统 · 课程设计答辩</Text>
+    <Text style={{ fontSize: 14, color: '#1E4FA8' }}>12</Text>
+  </Box>
+</Slide>

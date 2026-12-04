@@ -1,0 +1,24 @@
+<Slide style={{ background: '#FFFFFF', padding: 0 }} notes="我把汇报分成四部分。第一部分说明项目背景和技术架构，第二部分逐项对应数据库评分点，第三部分演示读者端、管理端和自助机的真实业务闭环，第四部分讲验证结果、AI辅助开发过程以及已知限制。">
+  <Box style={{ width: '100%', height: 72, background: '#1E4FA8', flexDirection: 'row', alignItems: 'center', paddingLeft: 60, paddingRight: 60 }}>
+    <Text style={{ fontSize: 18, color: '#FFFFFF', fontWeight: 'bold', letterSpacing: 2 }}>图书馆管理系统 · 课程设计答辩</Text>
+  </Box>
+  <Box style={{ width: '100%', height: 648, background: '#F7F9FC', paddingLeft: 60, paddingRight: 60, paddingTop: 54, paddingBottom: 54, flexDirection: 'column', gap: 16 }}>
+    <Text style={{ fontSize: 34, color: '#1A2230', fontWeight: 'bold' }}>汇报目录</Text>
+    <Box style={{ width: 120, height: 2, background: '#1E4FA8', marginTop: 4, marginBottom: 10 }} />
+    {[
+      ['01', '项目与技术架构', '需求目标、系统分层、数据库六表关系'],
+      ['02', '数据库评分点', '视图、索引、存储过程、函数、触发器、权限'],
+      ['03', '业务闭环与角色功能', '预约借还、读者端、管理端、自助机 API'],
+      ['04', '验证与开发复盘', '评分核验、AI 使用、问题处理和已知限制'],
+    ].map((r, i) => (
+      <Box key={i} style={{ height: 112, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 6, flexDirection: 'row', alignItems: 'center', paddingLeft: 32, paddingRight: 32, gap: 28 }}>
+        <Text style={{ fontSize: 34, color: '#1E4FA8', fontWeight: 'bold', width: 70 }}>{r[0]}</Text>
+        <Box style={{ width: 2, height: 56, background: '#D6DCE5' }} />
+        <Box style={{ flex: 1, flexDirection: 'column', gap: 8 }}>
+          <Text style={{ fontSize: 24, color: '#1A2230', fontWeight: 'bold' }}>{r[1]}</Text>
+          <Text style={{ fontSize: 18, color: '#4A5568' }}>{r[2]}</Text>
+        </Box>
+      </Box>
+    ))}
+  </Box>
+</Slide>

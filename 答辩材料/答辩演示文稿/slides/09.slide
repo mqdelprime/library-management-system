@@ -1,0 +1,44 @@
+<Slide style={{ background: '#FFFFFF', padding: 0 }} notes="权限控制我们做了两层，请先看左边数据库层。我们用 roles-pg.sql 建了两个数据库角色：lib_admin 拥有全部表的增删改查和执行存储过程的权限；lib_reader 只有只读权限，并且显式用 REVOKE 收回写权限。我们实测过，用读者角色往 books 表写数据会直接报 permission denied，这是数据库层面最后一道防线。再看右边应用层，middleware 是请求到达页面前的门卫：未登录访问功能页会 307 跳登录页；读者访问管理页会 307 跳回目录；自助机接口没有 token 返回 401。为什么要做两层？因为只靠应用层，一旦有人绕过页面直接连数据库就没有保护；只靠数据库层，用户又会在页面上看到本不该看到的按钮。两层分别守住了数据访问和页面可见性。最后要坦诚说明：课程项目用明文 cookie 存用户名演示会话，真实系统必须换成签名 Session 或 JWT，这是已知限制。">
+  <Box style={{ width: '100%', height: 80, background: '#1E4FA8', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 60, paddingRight: 60 }}>
+    <Text style={{ fontSize: 17, color: '#FFFFFF', fontWeight: 'bold', letterSpacing: 1 }}>03　业务与角色</Text>
+    <Text style={{ fontSize: 14, color: '#E8EFF8' }}>09 / 16</Text>
+  </Box>
+  <Box style={{ width: '100%', height: 580, background: '#F7F9FC', paddingLeft: 60, paddingRight: 60, paddingTop: 28, paddingBottom: 24, flexDirection: 'column' }}>
+    <Text style={{ fontSize: 34, color: '#1A2230', fontWeight: 'bold' }}>双层权限：页面看不见，数据库也写不进</Text>
+    <Box style={{ width: 1160, height: 2, background: '#1E4FA8', marginTop: 10, marginBottom: 18 }} />
+    <Box style={{ height: 222, flexDirection: 'row', gap: 16 }}>
+      <Box style={{ width: 564, height: 222, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 6, padding: 18, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 22, color: '#0E3F8C', fontWeight: 'bold' }}>第一层 · 数据库角色</Text>
+        <Box style={{ height: 10 }} />
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.4 }}>lib_admin：全部表增删改查 + 执行存储过程</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.4 }}>lib_reader：只读 SELECT + 执行函数</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.4 }}>显式 REVOKE：收回全部写权限</Text>
+        <Box style={{ marginTop: 'auto', height: 36, background: '#E8EFF8', borderRadius: 4, justifyContent: 'center', paddingLeft: 10 }}>
+          <Text style={{ fontSize: 16, color: '#0E3F8C', fontWeight: 'bold' }}>实测：读者写入报 permission denied</Text>
+        </Box>
+      </Box>
+      <Box style={{ width: 564, height: 222, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 6, padding: 18, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 22, color: '#0E3F8C', fontWeight: 'bold' }}>第二层 · 应用 middleware</Text>
+        <Box style={{ height: 10 }} />
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.4 }}>未登录访问功能页 → 307 跳登录页</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.4 }}>读者访问管理页 → 307 跳回 /catalog</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.4 }}>自助机 API 无 token → 401</Text>
+        <Box style={{ marginTop: 'auto', height: 36, background: '#E8EFF8', borderRadius: 4, justifyContent: 'center', paddingLeft: 10 }}>
+          <Text style={{ fontSize: 16, color: '#0E3F8C', fontWeight: 'bold' }}>作用：越权按钮根本不出现在页面上</Text>
+        </Box>
+      </Box>
+    </Box>
+    <Box style={{ height: 128, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 6, marginTop: 16, padding: 16, flexDirection: 'column', gap: 8 }}>
+      <Text style={{ fontSize: 21, color: '#1A2230', fontWeight: 'bold' }}>为什么必须是两层？</Text>
+      <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.4 }}>只靠应用层：有人绕过页面直连数据库，数据仍可被改写。</Text>
+      <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.4 }}>只靠数据库层：页面仍会暴露本不该看到的管理入口，体验与合规都不过关。</Text>
+    </Box>
+    <Box style={{ height: 52, background: '#FFF4F3', border: '1px solid #D9534F', borderRadius: 4, marginTop: 12, justifyContent: 'center', paddingLeft: 22 }}>
+      <Text style={{ fontSize: 17, color: '#B03A36', fontWeight: 'bold' }}>已知限制：课程项目用明文 cookie 存用户名；真实系统应改用签名 Session 或 JWT。</Text>
+    </Box>
+  </Box>
+  <Box style={{ width: '100%', height: 60, background: '#FFFFFF', borderTop: '1px solid #D6DCE5', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 60, paddingRight: 60 }}>
+    <Text style={{ fontSize: 14, color: '#4A5568' }}>图书馆管理系统 · 课程设计答辩</Text>
+    <Text style={{ fontSize: 14, color: '#1E4FA8' }}>09</Text>
+  </Box>
+</Slide>

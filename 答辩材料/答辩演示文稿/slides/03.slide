@@ -1,0 +1,35 @@
+<Slide style={{ background: '#FFFFFF', padding: 0 }} notes="我们选择这个题目，是因为图书馆业务天然包含馆藏、读者、借还、预约和统计几类数据，能覆盖课程要求。项目目标不是做一个噱头页面，而是把需求、数据库、应用层、接口和部署连起来，形成一个能运行、能演示、能解释的完整系统。">
+  <Box style={{ width: '100%', height: 80, background: '#1E4FA8', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 60, paddingRight: 60 }}>
+    <Text style={{ fontSize: 17, color: '#FFFFFF', fontWeight: 'bold', letterSpacing: 1 }}>01　项目与技术架构</Text>
+    <Text style={{ fontSize: 14, color: '#E8EFF8' }}>03 / 16</Text>
+  </Box>
+  <Box style={{ width: '100%', height: 580, background: '#F7F9FC', paddingLeft: 60, paddingRight: 60, paddingTop: 28, paddingBottom: 24, flexDirection: 'column' }}>
+    <Text style={{ fontSize: 34, color: '#1A2230', fontWeight: 'bold' }}>项目背景与目标</Text>
+    <Box style={{ width: 1160, height: 2, background: '#1E4FA8', marginTop: 10, marginBottom: 22 }} />
+    <Box style={{ width: '100%', height: 336, flexDirection: 'row', gap: 28 }}>
+      <Box style={{ width: 566, height: 336, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 6, padding: 24, flexDirection: 'column', gap: 14 }}>
+        <Text style={{ fontSize: 24, color: '#1E4FA8', fontWeight: 'bold' }}>业务痛点</Text>
+        <Text style={{ fontSize: 20, color: '#1A2230', lineHeight: 1.5 }}>馆藏分散在书目和单册两层，借还必须追踪具体条码；预约需要保留时限与过期释放；读者不能接触管理端，管理员也不需要使用个人预约页。</Text>
+        <Text style={{ fontSize: 20, color: '#4A5568', lineHeight: 1.5 }}>如果只做静态页面，这些状态变化和权限边界无法被验证。</Text>
+        <Box style={{ marginTop: 'auto', height: 40, background: '#E8EFF8', borderRadius: 4, justifyContent: 'center', paddingLeft: 14 }}>
+          <Text style={{ fontSize: 18, color: '#0E3F8C', fontWeight: 'bold' }}>核心矛盾：状态多、角色多、数据要一致</Text>
+        </Box>
+      </Box>
+      <Box style={{ width: 566, height: 336, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 6, padding: 24, flexDirection: 'column', gap: 14 }}>
+        <Text style={{ fontSize: 24, color: '#1E4FA8', fontWeight: 'bold' }}>项目目标</Text>
+        <Text style={{ fontSize: 20, color: '#1A2230', lineHeight: 1.5 }}>做一个可运行、可演示、可部署的系统：读者完成查书、预约和取书；管理员完成馆藏、借还、预约处理和统计；自助机通过 API 参与状态流转。</Text>
+        <Text style={{ fontSize: 20, color: '#4A5568', lineHeight: 1.5 }}>所有操作落到 PostgreSQL，并由触发器、存储过程和权限控制保证一致性。</Text>
+        <Box style={{ marginTop: 'auto', height: 40, background: '#E8EFF8', borderRadius: 4, justifyContent: 'center', paddingLeft: 14 }}>
+          <Text style={{ fontSize: 18, color: '#0E3F8C', fontWeight: 'bold' }}>交付标准：流程跑通 + 评分点可查 + 文档可复现</Text>
+        </Box>
+      </Box>
+    </Box>
+    <Box style={{ height: 58, background: '#1E4FA8', borderRadius: 4, marginTop: 18, justifyContent: 'center', paddingLeft: 22 }}>
+      <Text style={{ fontSize: 20, color: '#FFFFFF', fontWeight: 'bold' }}>结论：项目按“需求 → 数据库 → 应用 → 接口 → 部署验证”的完整链路组织。</Text>
+    </Box>
+  </Box>
+  <Box style={{ width: '100%', height: 60, background: '#FFFFFF', borderTop: '1px solid #D6DCE5', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 60, paddingRight: 60 }}>
+    <Text style={{ fontSize: 14, color: '#4A5568' }}>图书馆管理系统 · 课程设计答辩</Text>
+    <Text style={{ fontSize: 14, color: '#1E4FA8' }}>03</Text>
+  </Box>
+</Slide>

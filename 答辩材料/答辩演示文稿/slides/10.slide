@@ -1,0 +1,54 @@
+<Slide style={{ background: '#FFFFFF', padding: 0 }} notes="这一页演示读者端完整路径。读者登录后先到图书检索页 /catalog，可以按分类筛选、按书名或作者搜索；点进 /books/编号 看详情，里面能看到馆藏位置、可借册数和索书号，也可以发起预约；预约之后到 /reserve 查看本人预约和逾期情况。整条路径里读者看不到任何管理入口：没有新增图书、没有借阅办理、没有统计报表、没有读者和账号管理。如果读者在浏览器手输 /books 或 /stats，middleware 会 307 跳回 /catalog。所以权限不是靠隐藏按钮，而是页面和请求两层都拦住。演示时我会用学号 2024010001、密码 123456 登录，走一遍检索、详情、预约、查看预约的流程。">
+  <Box style={{ width: '100%', height: 80, background: '#1E4FA8', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 60, paddingRight: 60 }}>
+    <Text style={{ fontSize: 17, color: '#FFFFFF', fontWeight: 'bold', letterSpacing: 1 }}>03　业务与角色</Text>
+    <Text style={{ fontSize: 14, color: '#E8EFF8' }}>10 / 16</Text>
+  </Box>
+  <Box style={{ width: '100%', height: 580, background: '#F7F9FC', paddingLeft: 60, paddingRight: 60, paddingTop: 28, paddingBottom: 24, flexDirection: 'column' }}>
+    <Text style={{ fontSize: 34, color: '#1A2230', fontWeight: 'bold' }}>读者端：检索 → 详情 → 预约 → 我的预约</Text>
+    <Box style={{ width: 1160, height: 2, background: '#1E4FA8', marginTop: 10, marginBottom: 18 }} />
+    <Box style={{ height: 262, flexDirection: 'row', gap: 10 }}>
+      <Box style={{ width: 272, height: 262, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 6, padding: 16, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 20, color: '#1E4FA8', fontWeight: 'bold' }}>01　图书检索</Text>
+        <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.4 }}>/catalog</Text>
+        <Box style={{ height: 10 }} />
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.4 }}>按分类筛选</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.4 }}>书名 / 作者搜索</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.4 }}>查看可借册数</Text>
+      </Box>
+      <Box style={{ width: 34, height: 262, justifyContent: 'center', alignItems: 'center' }}>
+        <Text style={{ fontSize: 30, color: '#1E4FA8', fontWeight: 'bold' }}>→</Text>
+      </Box>
+      <Box style={{ width: 272, height: 262, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 6, padding: 16, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 20, color: '#1E4FA8', fontWeight: 'bold' }}>02　图书详情</Text>
+        <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.4 }}>/books/&lt;id&gt;</Text>
+        <Box style={{ height: 10 }} />
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.4 }}>索书号与馆藏位置</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.4 }}>逐册状态展示</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.4 }}>发起预约</Text>
+      </Box>
+      <Box style={{ width: 34, height: 262, justifyContent: 'center', alignItems: 'center' }}>
+        <Text style={{ fontSize: 30, color: '#1E4FA8', fontWeight: 'bold' }}>→</Text>
+      </Box>
+      <Box style={{ width: 272, height: 262, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 6, padding: 16, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 20, color: '#1E4FA8', fontWeight: 'bold' }}>03　我的预约</Text>
+        <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.4 }}>/reserve</Text>
+        <Box style={{ height: 10 }} />
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.4 }}>本人预约列表</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.4 }}>保留截止时间</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.4 }}>逾期情况查看</Text>
+      </Box>
+    </Box>
+    <Box style={{ height: 122, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 6, marginTop: 16, padding: 16, flexDirection: 'column', gap: 8 }}>
+      <Text style={{ fontSize: 21, color: '#1A2230', fontWeight: 'bold' }}>权限边界：读者看不到什么</Text>
+      <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.4 }}>不显示新增图书、借阅办理、预约管理、统计报表、读者管理、账号管理、新书入库等入口。</Text>
+      <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.4 }}>手输管理页地址：middleware 307 跳回 /catalog，不是靠前端隐藏按钮。</Text>
+    </Box>
+    <Box style={{ height: 52, background: '#1E4FA8', borderRadius: 4, marginTop: 12, justifyContent: 'center', paddingLeft: 22 }}>
+      <Text style={{ fontSize: 18, color: '#FFFFFF', fontWeight: 'bold' }}>演示账号：学号 2024010001 / 123456</Text>
+    </Box>
+  </Box>
+  <Box style={{ width: '100%', height: 60, background: '#FFFFFF', borderTop: '1px solid #D6DCE5', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 60, paddingRight: 60 }}>
+    <Text style={{ fontSize: 14, color: '#4A5568' }}>图书馆管理系统 · 课程设计答辩</Text>
+    <Text style={{ fontSize: 14, color: '#1E4FA8' }}>10</Text>
+  </Box>
+</Slide>

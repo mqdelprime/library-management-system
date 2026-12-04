@@ -1,0 +1,40 @@
+<Slide style={{ background: '#0E3F8C', padding: 0 }} notes="最后总结三点。第一，我们完成的是从需求、数据库设计、代码业务闭环到部署教程的完整链路，不是几个孤立页面。第二，评分点不是写在文档里，而是数据库里真实存在的对象、应用层真实调用、可以运行脚本复核的 12 项结果。第三，权限、借还、预约、批量入库这些核心业务都做了两条路径和兜底，能现场演示。也要坦诚四个限制：会话用明文 cookie，真实系统要换签名 Session 或 JWT；中文全文分词效果有限，靠 LIKE 兜底；自助机用固定 token，真实设备要证书或动态令牌；极端情况下的预约过期释放目前是惰性触发加手动按钮，真实系统需要定时任务。我们的汇报到这里，谢谢各位老师。">
+  <Box style={{ width: '100%', height: 720, background: '#0E3F8C', paddingLeft: 60, paddingRight: 60, paddingTop: 54, paddingBottom: 54, flexDirection: 'column' }}>
+    <Box style={{ height: 30, flexDirection: 'row', justifyContent: 'space-between' }}>
+      <Text style={{ fontSize: 17, color: '#9FC0EE', fontWeight: 'bold', letterSpacing: 2 }}>图书馆管理系统 · 课程设计答辩</Text>
+      <Text style={{ fontSize: 14, color: '#9FC0EE' }}>16 / 16</Text>
+    </Box>
+    <Box style={{ height: 76, marginTop: 12 }}>
+      <Text style={{ fontSize: 52, color: '#FFFFFF', fontWeight: 'bold' }}>总结与已知限制</Text>
+    </Box>
+    <Box style={{ width: 1160, height: 2, background: '#6E9DE0', marginTop: 4, marginBottom: 24 }} />
+    <Box style={{ height: 344, flexDirection: 'row', gap: 24 }}>
+      <Box style={{ width: 640, height: 344, flexDirection: 'column', gap: 14 }}>
+        <Text style={{ fontSize: 24, color: '#FFFFFF', fontWeight: 'bold' }}>我们完成了什么</Text>
+        <Box style={{ height: 88, background: '#1E4FA8', borderRadius: 6, padding: 14, flexDirection: 'column', justifyContent: 'center' }}>
+          <Text style={{ fontSize: 19, color: '#FFFFFF', fontWeight: 'bold' }}>01　从需求到部署的完整闭环</Text>
+          <Text style={{ fontSize: 16, color: '#D9E6F7', lineHeight: 1.4 }}>数据库设计 → 业务实现 → 角色权限 → 统计接口 → 教程上线</Text>
+        </Box>
+        <Box style={{ height: 88, background: '#1E4FA8', borderRadius: 6, padding: 14, flexDirection: 'column', justifyContent: 'center' }}>
+          <Text style={{ fontSize: 19, color: '#FFFFFF', fontWeight: 'bold' }}>02　评分点真实落地</Text>
+          <Text style={{ fontSize: 16, color: '#D9E6F7', lineHeight: 1.4 }}>对象在库里、调用在代码里、结果可脚本复核</Text>
+        </Box>
+        <Box style={{ height: 88, background: '#1E4FA8', borderRadius: 6, padding: 14, flexDirection: 'column', justifyContent: 'center' }}>
+          <Text style={{ fontSize: 19, color: '#FFFFFF', fontWeight: 'bold' }}>03　核心业务可现场演示</Text>
+          <Text style={{ fontSize: 16, color: '#D9E6F7', lineHeight: 1.4 }}>借还、预约、批量入库、统计、角色隔离</Text>
+        </Box>
+      </Box>
+      <Box style={{ width: 496, height: 344, background: '#0B326F', border: '1px solid #4E7FBF', borderRadius: 6, padding: 18, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 24, color: '#FFFFFF', fontWeight: 'bold' }}>已知限制（坦诚说明）</Text>
+        <Box style={{ height: 12 }} />
+        <Text style={{ fontSize: 17, color: '#E8EFF8', lineHeight: 1.55 }}>1　会话用明文 cookie，真实系统应换签名 Session 或 JWT</Text>
+        <Text style={{ fontSize: 17, color: '#E8EFF8', lineHeight: 1.55 }}>2　中文分词效果有限，全文索引未命中时靠 LIKE 兜底</Text>
+        <Text style={{ fontSize: 17, color: '#E8EFF8', lineHeight: 1.55 }}>3　自助机固定 token，真实设备需要证书或动态令牌</Text>
+        <Text style={{ fontSize: 17, color: '#E8EFF8', lineHeight: 1.55 }}>4　预约过期为惰性触发 + 手动按钮，真实系统需定时任务</Text>
+      </Box>
+    </Box>
+    <Box style={{ height: 56, marginTop: 24, justifyContent: 'center' }}>
+      <Text style={{ fontSize: 26, color: '#FFFFFF', fontWeight: 'bold' }}>我们的汇报到此结束，谢谢各位老师。</Text>
+    </Box>
+  </Box>
+</Slide>

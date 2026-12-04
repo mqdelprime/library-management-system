@@ -1,0 +1,46 @@
+<Slide style={{ background: '#FFFFFF', padding: 0 }} notes="这一页讲预约到在借的状态流转，是业务闭环里最容易出错的地方。请先看左侧：读者在详情页预约后，触发器会扣掉可借册数并把这一册锁定为预约锁定，保留 48 小时。到馆后自助机扫条码，走同一个存储过程把预约推进为在借，不会重复扣库存。右侧是第二条路径：读者请管理员找书，管理员直接借给读者；如果这一册已经被预约，就不能直借，必须先走预约取书流程。最下方是兜底：管理员在预约管理页点确认取书，用人工渠道调用同一个过程。这里的关键设计是，预约锁定的是具体单册，不是只改一个计数，所以扫哪一册、锁哪一册、还哪一册能一一对应。">
+  <Box style={{ width: '100%', height: 80, background: '#1E4FA8', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 60, paddingRight: 60 }}>
+    <Text style={{ fontSize: 17, color: '#FFFFFF', fontWeight: 'bold', letterSpacing: 1 }}>03　业务与角色</Text>
+    <Text style={{ fontSize: 14, color: '#E8EFF8' }}>08 / 16</Text>
+  </Box>
+  <Box style={{ width: '100%', height: 580, background: '#F7F9FC', paddingLeft: 60, paddingRight: 60, paddingTop: 28, paddingBottom: 24, flexDirection: 'column' }}>
+    <Text style={{ fontSize: 34, color: '#1A2230', fontWeight: 'bold' }}>预约到在借：两条路径，一个出口</Text>
+    <Box style={{ width: 1160, height: 2, background: '#1E4FA8', marginTop: 10, marginBottom: 18 }} />
+    <Box style={{ height: 230, flexDirection: 'row', gap: 16 }}>
+      <Box style={{ width: 564, height: 230, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 6, padding: 18, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 22, color: '#0E3F8C', fontWeight: 'bold' }}>路径 A · 线上预约 → 自助机取书</Text>
+        <Box style={{ height: 8 }} />
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.35 }}>① 详情页预约：锁定单册，保留 48 小时</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.35 }}>② 触发器扣可借数，单册改为「预约锁定」</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.35 }}>③ 到馆扫条码：自助机查到该册已有预约</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.35 }}>④ CALL sp_fulfill_reservation → 流转在借</Text>
+        <Box style={{ marginTop: 'auto', height: 34, background: '#E8EFF8', borderRadius: 4, justifyContent: 'center', paddingLeft: 10 }}>
+          <Text style={{ fontSize: 15, color: '#0E3F8C', fontWeight: 'bold' }}>不重复扣库存 · 复用同一存储过程</Text>
+        </Box>
+      </Box>
+      <Box style={{ width: 564, height: 230, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 6, padding: 18, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 22, color: '#0E3F8C', fontWeight: 'bold' }}>路径 B · 线下找书 → 人工或自助机借出</Text>
+        <Box style={{ height: 8 }} />
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.35 }}>① 读者请管理员找书，告知馆藏位置</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.35 }}>② 该册无预约 → CALL sp_borrow_book 借出</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.35 }}>③ 该册已被预约 → 不能直借，走预约取书</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.35 }}>④ 过期未取 → CALL sp_expire_reservations 释放</Text>
+        <Box style={{ marginTop: 'auto', height: 34, background: '#E8EFF8', borderRadius: 4, justifyContent: 'center', paddingLeft: 10 }}>
+          <Text style={{ fontSize: 15, color: '#0E3F8C', fontWeight: 'bold' }}>预约锁定单册不能被他人直借</Text>
+        </Box>
+      </Box>
+    </Box>
+    <Box style={{ height: 138, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 6, marginTop: 16, padding: 16, flexDirection: 'column', gap: 8 }}>
+      <Text style={{ fontSize: 21, color: '#1A2230', fontWeight: 'bold' }}>状态流转：预约 → 在借 → 已还；预约 → 已取消（过期未取或主动取消）</Text>
+      <Text style={{ fontSize: 18, color: '#4A5568', lineHeight: 1.5 }}>兜底：管理员在 /reserve/manage 点「确认取书」，以「人工」渠道调用同一个存储过程，保证网页与自助机行为一致。</Text>
+      <Text style={{ fontSize: 18, color: '#4A5568', lineHeight: 1.5 }}>读者端只能访问 /catalog、/books/&lt;id&gt;、/reserve；管理端路径由 middleware 拦截，读者访问跳回 /catalog。</Text>
+    </Box>
+    <Box style={{ height: 52, background: '#1E4FA8', borderRadius: 4, marginTop: 12, justifyContent: 'center', paddingLeft: 22 }}>
+      <Text style={{ fontSize: 19, color: '#FFFFFF', fontWeight: 'bold' }}>关键设计：锁定的是具体单册，扫码、库存、状态三者一一对应。</Text>
+    </Box>
+  </Box>
+  <Box style={{ width: '100%', height: 60, background: '#FFFFFF', borderTop: '1px solid #D6DCE5', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 60, paddingRight: 60 }}>
+    <Text style={{ fontSize: 14, color: '#4A5568' }}>图书馆管理系统 · 课程设计答辩</Text>
+    <Text style={{ fontSize: 14, color: '#1E4FA8' }}>08</Text>
+  </Box>
+</Slide>

@@ -1,0 +1,53 @@
+<Slide style={{ background: '#FFFFFF', padding: 0 }} notes="管理端有六个模块。图书管理负责单本增删改查，注意单本新增入口只在 /books 这一页，不在新书入库页；借阅办理负责人工借还；预约管理负责确认取书、取消和过期释放；统计报表看热点、分类、活跃读者与逾期；读者管理和账号管理维护基础数据；新书入库专门做批量导入。重点讲新书入库：它模拟书商采购清单，管理员上传 CSV，系统逐行校验、按 ISBN 查重，已存在就只加复本，不存在就新建书目并生成对应单册，条码自动生成。整个流程包在一个事务里，单行失败跳过、不留半截数据，最后返回成功和跳过条数。这里体现的是事务原子性、唯一约束、批量 INSERT 和外键四个知识点。演示账号 admin / admin123。">
+  <Box style={{ width: '100%', height: 80, background: '#1E4FA8', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 60, paddingRight: 60 }}>
+    <Text style={{ fontSize: 17, color: '#FFFFFF', fontWeight: 'bold', letterSpacing: 1 }}>03　业务与角色</Text>
+    <Text style={{ fontSize: 14, color: '#E8EFF8' }}>11 / 16</Text>
+  </Box>
+  <Box style={{ width: '100%', height: 580, background: '#F7F9FC', paddingLeft: 60, paddingRight: 60, paddingTop: 28, paddingBottom: 24, flexDirection: 'column' }}>
+    <Text style={{ fontSize: 34, color: '#1A2230', fontWeight: 'bold' }}>管理端：六个模块，覆盖完整业务</Text>
+    <Box style={{ width: 1160, height: 2, background: '#1E4FA8', marginTop: 10, marginBottom: 16 }} />
+    <Box style={{ height: 244, flexDirection: 'column', gap: 12 }}>
+      <Box style={{ height: 116, flexDirection: 'row', gap: 12 }}>
+        <Box style={{ width: 378, height: 116, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 6, padding: 14, flexDirection: 'column' }}>
+          <Text style={{ fontSize: 19, color: '#1E4FA8', fontWeight: 'bold' }}>图书管理 /books</Text>
+          <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.4 }}>单本增删改查；「＋ 新增图书」只在这里</Text>
+        </Box>
+        <Box style={{ width: 378, height: 116, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 6, padding: 14, flexDirection: 'column' }}>
+          <Text style={{ fontSize: 19, color: '#1E4FA8', fontWeight: 'bold' }}>借阅办理 /borrow</Text>
+          <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.4 }}>人工借书与归还，调用存储过程</Text>
+        </Box>
+        <Box style={{ width: 378, height: 116, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 6, padding: 14, flexDirection: 'column' }}>
+          <Text style={{ fontSize: 19, color: '#1E4FA8', fontWeight: 'bold' }}>预约管理 /reserve/manage</Text>
+          <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.4 }}>确认取书、取消、过期释放</Text>
+        </Box>
+      </Box>
+      <Box style={{ height: 116, flexDirection: 'row', gap: 12 }}>
+        <Box style={{ width: 378, height: 116, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 6, padding: 14, flexDirection: 'column' }}>
+          <Text style={{ fontSize: 19, color: '#1E4FA8', fontWeight: 'bold' }}>统计报表 /stats</Text>
+          <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.4 }}>热点图书、分类、活跃读者、逾期</Text>
+        </Box>
+        <Box style={{ width: 378, height: 116, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 6, padding: 14, flexDirection: 'column' }}>
+          <Text style={{ fontSize: 19, color: '#1E4FA8', fontWeight: 'bold' }}>读者 / 账号管理</Text>
+          <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.4 }}>/readers、/accounts 维护基础数据</Text>
+        </Box>
+        <Box style={{ width: 378, height: 116, background: '#FFFFFF', border: '2px solid #1E4FA8', borderRadius: 6, padding: 14, flexDirection: 'column' }}>
+          <Text style={{ fontSize: 19, color: '#0E3F8C', fontWeight: 'bold' }}>新书入库 /import</Text>
+          <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.4 }}>CSV 批量导入，模拟书商采购清单</Text>
+        </Box>
+      </Box>
+    </Box>
+    <Box style={{ height: 140, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 6, marginTop: 14, padding: 14, flexDirection: 'column', gap: 6 }}>
+      <Text style={{ fontSize: 20, color: '#1A2230', fontWeight: 'bold' }}>新书入库的业务规则</Text>
+      <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.35 }}>逐行校验 → 按 ISBN 查重：已存在只加复本，不存在新建书目 → 条码自动生成。</Text>
+      <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.35 }}>整批事务：单行失败跳过、不留半截数据，返回成功 N 条与跳过 N 条。</Text>
+      <Text style={{ fontSize: 16, color: '#0E3F8C', fontWeight: 'bold', lineHeight: 1.35 }}>覆盖知识点：事务原子性、UNIQUE 查重、批量 INSERT、外键约束。</Text>
+    </Box>
+    <Box style={{ height: 46, background: '#1E4FA8', borderRadius: 4, marginTop: 10, justifyContent: 'center', paddingLeft: 22 }}>
+      <Text style={{ fontSize: 17, color: '#FFFFFF', fontWeight: 'bold' }}>演示账号：admin / admin123</Text>
+    </Box>
+  </Box>
+  <Box style={{ width: '100%', height: 60, background: '#FFFFFF', borderTop: '1px solid #D6DCE5', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 60, paddingRight: 60 }}>
+    <Text style={{ fontSize: 14, color: '#4A5568' }}>图书馆管理系统 · 课程设计答辩</Text>
+    <Text style={{ fontSize: 14, color: '#1E4FA8' }}>11</Text>
+  </Box>
+</Slide>

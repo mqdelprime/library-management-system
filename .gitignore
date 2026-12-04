@@ -49,3 +49,7 @@ next-env.d.ts
 /.workbuddy/
 /img/
 *.bak
+
+# 本地工具缓存
+/.cache/
+/.slidep/

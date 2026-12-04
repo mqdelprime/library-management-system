@@ -1,12 +1,15 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { getBooks, getCategories } from "@/lib/queries";
+import { getBooksPage, getCategories } from "@/lib/queries";
 import PortalShell from "@/components/PortalShell";
+
+const PAGE_SIZE = 20;
 
 type Props = {
   searchParams: Promise<{
     q?: string;
     category?: string;
+    page?: string;
     created?: string;
     updated?: string;
     deleted?: string;
@@ -17,11 +20,21 @@ async function BookTable({ searchParams }: Props) {
   const params = await searchParams;
   const keyword = params.q?.trim() ?? "";
   const category = params.category?.trim() ?? "";
-  const [rows, categoryOptions] = await Promise.all([
-    getBooks(keyword, category),
+  const requestedPage = Math.max(1, Number(params.page) || 1);
+  const [pageData, categoryOptions] = await Promise.all([
+    getBooksPage(keyword, category, requestedPage, PAGE_SIZE),
     getCategories(),
   ]);
+  const { rows, total, page, totalPages } = pageData;
   const categoryMap = new Map(categoryOptions.map((c) => [c.id, c.name]));
+  const pageHref = (p: number) => {
+    const sp = new URLSearchParams();
+    if (keyword) sp.set("q", keyword);
+    if (category) sp.set("category", category);
+    if (p > 1) sp.set("page", String(p));
+    const qs = sp.toString();
+    return `/books${qs ? `?${qs}` : ""}`;
+  };
 
   return (
     <>
@@ -90,7 +103,44 @@ async function BookTable({ searchParams }: Props) {
           </tbody>
         </table>
       </div>
-      <p className="mt-4 text-xs text-white/45">共 {rows.length} 条记录 · 关键词 + 分类筛选 · PostgreSQL 18</p>
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-xs text-white/45">
+          共 {total} 条记录 · 每页 {PAGE_SIZE} 条 · 第 {page} / {totalPages} 页
+        </p>
+        <div className="flex items-center gap-2">
+          {page > 1 ? (
+            <Link href={pageHref(page - 1)} className="rounded-sm border border-white/20 px-3 py-1.5 text-xs text-white/65 hover:bg-[#0a0908]">
+              上一页
+            </Link>
+          ) : (
+            <span className="rounded-sm border border-white/10 px-3 py-1.5 text-xs text-white/25">上一页</span>
+          )}
+          {Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
+            const start = Math.max(1, Math.min(page - 3, totalPages - 6));
+            const p = start + i;
+            return (
+              <Link
+                key={p}
+                href={pageHref(p)}
+                className={`rounded-sm border px-3 py-1.5 text-xs ${
+                  p === page
+                    ? "border-[#c3a978] bg-[#c3a978] font-medium text-[#111111]"
+                    : "border-white/20 text-white/65 hover:bg-[#0a0908]"
+                }`}
+              >
+                {p}
+              </Link>
+            );
+          })}
+          {page < totalPages ? (
+            <Link href={pageHref(page + 1)} className="rounded-sm border border-white/20 px-3 py-1.5 text-xs text-white/65 hover:bg-[#0a0908]">
+              下一页
+            </Link>
+          ) : (
+            <span className="rounded-sm border border-white/10 px-3 py-1.5 text-xs text-white/25">下一页</span>
+          )}
+        </div>
+      </div>
     </>
   );
 }

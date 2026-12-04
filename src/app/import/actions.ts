@@ -6,6 +6,7 @@ import { eq, sql } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { bookCopies, books, categories } from "@/lib/db/schema";
 import { BARCODE_PREFIX, nextBarcodeSeq } from "@/lib/barcode";
+import { validDateOrToday } from "@/lib/date";
 
 type ImportResult = { created: number; copiesAdded: number; skipped: { line: number; reason: string }[] };
 
@@ -62,7 +63,7 @@ export async function importBooks(formData: FormData) {
           location: row.location || null,
           price: String(Number(row.price) || 0),
           source: row.source || "采购",
-          acquisitionDate: row.acquisition_date || null,
+          acquisitionDate: validDateOrToday(row.acquisition_date),
         }).returning({ id: books.id });
         bookId = inserted.id;
         result.created++;

@@ -6,6 +6,7 @@ import { eq, sql } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { bookCopies, books, borrowRecords } from "@/lib/db/schema";
 import { BARCODE_PREFIX, nextBarcodeSeq } from "@/lib/barcode";
+import { validDateOrToday } from "@/lib/date";
 import { getCurrentReader } from "@/lib/reader-data";
 import { getSessionUser } from "@/lib/session";
 import { createReservation } from "@/lib/reservation-service";
@@ -41,7 +42,7 @@ export async function createBook(formData: FormData) {
         location: str(formData, "location") || null,
         totalCopies: 0,
         availableCopies: 0,
-        acquisitionDate: str(formData, "acquisitionDate") || null,
+        acquisitionDate: validDateOrToday(str(formData, "acquisitionDate")),
         source: str(formData, "source") || "采购",
         price: String(num(formData, "price", 0) || 0),
       }).returning({ id: books.id });
@@ -95,7 +96,7 @@ export async function updateBook(id: number, formData: FormData) {
         location: str(formData, "location") || null,
         totalCopies: total,
         availableCopies: desiredAvailable,
-        acquisitionDate: str(formData, "acquisitionDate") || null,
+        acquisitionDate: validDateOrToday(str(formData, "acquisitionDate") || current.acquisitionDate || undefined),
         source: str(formData, "source") || "采购",
         price: String(num(formData, "price", 0) || 0),
       }).where(eq(books.id, id));

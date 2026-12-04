@@ -24,9 +24,8 @@ export async function getHomeStats() {
   return row;
 }
 
-// 图书列表（keyword / category 由调用方传入，避免缓存函数读 searchParams）
-export async function getBooks(keyword = "", category = "") {
-  tagData();
+// 构造图书筛选条件；返回 null 表示关键词没有任何命中，调用方直接给空结果。
+async function buildBookConditions(keyword: string, category: string): Promise<SQL[] | null> {
   const categoryId = Number(category);
   const hasCategory = Number.isInteger(categoryId) && categoryId > 0;
   const conditions: SQL[] = [];
@@ -55,14 +54,37 @@ export async function getBooks(keyword = "", category = "") {
     );
     likeRows.forEach((r) => ids.add(r.id));
 
-    if (!ids.size) return [];
+    if (!ids.size) return null;
     conditions.push(inArray(books.id, [...ids]));
   }
+  return conditions;
+}
 
+// 图书列表（读者检索页用，保持返回数组）
+export async function getBooks(keyword = "", category = "") {
+  tagData();
+  const conditions = await buildBookConditions(keyword, category);
+  if (conditions === null) return [];
   if (conditions.length) {
     return await db.select().from(books).where(and(...conditions)).orderBy(desc(books.id));
   }
   return await db.select().from(books).orderBy(desc(books.id));
+}
+
+// 图书管理页分页：同一套筛选条件，返回总数与当前页数据。
+export async function getBooksPage(keyword = "", category = "", page = 1, pageSize = 20) {
+  tagData();
+  const conditions = await buildBookConditions(keyword, category);
+  if (conditions === null) return { rows: [], total: 0, page: 1, totalPages: 1 };
+
+  const where = conditions.length ? and(...conditions) : undefined;
+  const [stat] = await db.select({ count: sql<number>`count(*)::int` }).from(books).where(where);
+  const total = stat?.count ?? 0;
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  const current = Math.min(Math.max(1, page), totalPages);
+  const rows = await db.select().from(books).where(where)
+    .orderBy(desc(books.id)).limit(pageSize).offset((current - 1) * pageSize);
+  return { rows, total, page: current, totalPages };
 }
 
 // 中图分类列表（图书管理页筛选下拉）

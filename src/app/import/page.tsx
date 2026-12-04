@@ -43,7 +43,7 @@ export default function ImportPage({ searchParams }: { searchParams: Promise<{ e
             <code className="rounded bg-white/5 px-1.5 py-0.5 font-mono text-xs">call_number</code>、
             <code className="rounded bg-white/5 px-1.5 py-0.5 font-mono text-xs">title</code>、
             <code className="rounded bg-white/5 px-1.5 py-0.5 font-mono text-xs">total_copies</code>。
-            可选列：author、publisher、publish_year、category_code、location、price、source、acquisition_date。
+            可选列：author、publisher、publish_year、category_code、location、price、source、acquisition_date（留空自动填今天）。
           </p>
           <ul className="mt-4 list-disc space-y-1.5 pl-5 text-sm text-white/65">
             <li>按 ISBN 查重：已存在则只增加复本，不重复建书目</li>

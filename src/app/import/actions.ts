@@ -2,37 +2,25 @@
 
 import { revalidateLibrary } from "@/lib/revalidate";
 import { redirect } from "next/navigation";
-import { eq, like, sql } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { bookCopies, books, categories } from "@/lib/db/schema";
+import { BARCODE_PREFIX, nextBarcodeSeq } from "@/lib/barcode";
 
 type ImportResult = { created: number; copiesAdded: number; skipped: { line: number; reason: string }[] };
 
-// 与 seed-pg.mjs、接口文档示例保持一致；导入只生成这一套前缀。
-const BARCODE_PREFIX = "TS2024";
-
-// 条码序号：只统计同一前缀的条码，并按数字而非字符串比较。
-// 之前用 max(barcode) 字符串排序，会被 TS2025 系列干扰，生成已存在的 TS2024 号码。
-async function nextBarcodeSeq(): Promise<number> {
-  const rows = await db
-    .select({ max: sql<number | null>`max(right(${bookCopies.barcode}, 6)::int)` })
-    .from(bookCopies)
-    .where(like(bookCopies.barcode, `${BARCODE_PREFIX}%`));
-  return Number(rows[0]?.max ?? 0) + 1;
-}
-
 export async function importBooks(formData: FormData) {
   const file = formData.get("file");
-  if (!(file instanceof File) || file.size === 0) redirect("/import?error=请选择 CSV 文件");
+  if (!(file instanceof File) || file.size === 0) redirect(`/import?error=${encodeURIComponent("请选择 CSV 文件")}`);
 
   const text = await file.text();
   const lines = text.replace(/^\uFEFF/, "").split(/\r?\n/).filter((l) => l.trim());
-  if (lines.length < 2) redirect("/import?error=CSV 文件没有数据行");
+  if (lines.length < 2) redirect(`/import?error=${encodeURIComponent("CSV 文件没有数据行")}`);
 
   const header = lines[0].split(",").map((h) => h.trim());
   const required = ["isbn", "call_number", "title", "total_copies"];
   if (!required.every((k) => header.includes(k))) {
-    redirect(`/import?error=缺少必需列：${required.filter((k) => !header.includes(k)).join(", ")}`);
+    redirect(`/import?error=${encodeURIComponent(`缺少必需列：${required.filter((k) => !header.includes(k)).join(", ")}`)}`);
   }
 
   const categoryRows = await db.select().from(categories);
@@ -100,7 +88,7 @@ export async function importBooks(formData: FormData) {
     });
   } catch (error) {
     console.error("新书入库导入失败", error);
-    redirect("/import?error=导入失败，请检查 CSV 内容后重试；若反复出现请联系管理员");
+    redirect(`/import?error=${encodeURIComponent("导入失败，请检查 CSV 内容后重试；若反复出现请联系管理员")}`);
   }
 
   revalidateLibrary();

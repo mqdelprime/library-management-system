@@ -11,7 +11,9 @@ const READER_ONLY_PATHS = ["/reserve"];
 
 // 判断是否为管理员专属路径
 function isAdminPath(pathname: string): boolean {
-  if (["/books", "/borrow", "/stats", "/readers", "/accounts", "/import", "/reserve/manage"].includes(pathname)) return true;
+  if (["/books", "/stats", "/readers", "/accounts", "/import", "/reserve/manage"].includes(pathname)) return true;
+  // 子路径也要拦：/borrow/new 是人工借书页，读者不能访问或提交。
+  if (pathname === "/borrow" || pathname.startsWith("/borrow/")) return true;
   if (pathname.startsWith("/books/")) {
     // /books/1 是读者可看的详情页；new/edit/delete 是管理页
     return pathname === "/books/new" || /\/(new|edit|delete)(\/|$)/.test(pathname);

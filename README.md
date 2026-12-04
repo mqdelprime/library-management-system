@@ -4,9 +4,63 @@ Next.js 16 + React 19 + PostgreSQL 课程设计项目，含读者端、管理端
 
 ## 1. 准备环境
 
-- Node.js 22（项目里有 `.nvmrc`）
-- PostgreSQL 14+，建议 18
-- Git
+### Windows（推荐）
+
+1. **装 Node.js 22**
+
+   去 <https://nodejs.org/> 下载 LTS 版安装。项目里的 `.nvmrc` 写的是 `22`，版本一致最省事。
+
+   安装后打开 PowerShell 验证：
+
+   ```powershell
+   node -v
+   npm -v
+   ```
+
+2. **装 Git**
+
+   去 <https://git-scm.com/download/win> 下载安装，一路默认即可。
+
+   ```powershell
+   git --version
+   ```
+
+3. **装 PostgreSQL 18**
+
+   去 <https://www.postgresql.org/download/windows/> 下载 EDB 安装包。安装时注意：
+
+   - 端口保持 `5432`
+   - 记住 `postgres` 用户的密码
+   - 组件勾选 **Command Line Tools**
+   - 安装路径默认通常是 `C:\Program Files\PostgreSQL\18`
+
+   验证：
+
+   ```powershell
+   psql --version
+   ```
+
+   如果提示找不到 `psql`，把 `C:\Program Files\PostgreSQL\18\bin` 加入系统 `PATH`，然后**重新打开 PowerShell**。
+
+### macOS / Linux
+
+```bash
+# macOS
+brew install node@22 git postgresql@18
+
+# Ubuntu / Debian
+sudo apt update
+sudo apt install -y git postgresql postgresql-contrib
+```
+
+验证：
+
+```bash
+node -v
+npm -v
+git --version
+psql --version
+```
 
 ## 2. 拉代码、装依赖
 

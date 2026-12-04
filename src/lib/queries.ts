@@ -34,23 +34,29 @@ export async function getBooks(keyword = "", category = "") {
   if (hasCategory) conditions.push(eq(books.categoryId, categoryId));
 
   if (keyword) {
-    if (keyword.length >= 2) {
-      const hits = await pool.query(
-        "SELECT id FROM books WHERE search_vector @@ plainto_tsquery('simple', $1) ORDER BY id",
-        [keyword],
-      );
-      const ids = hits.rows.map((h: { id: number }) => h.id);
-      if (!ids.length) return [];
-      conditions.push(inArray(books.id, ids));
-    } else {
-      const kw = or(
-        like(books.title, `%${keyword}%`),
-        like(books.author, `%${keyword}%`),
-        like(books.isbn, `%${keyword}%`),
-        like(books.callNumber, `%${keyword}%`),
-      );
-      if (kw) conditions.push(kw);
-    }
+    // simple 配置把中文整串当成一个词元（如「数学分析」只存 '数学分析':1），
+    // 所以搜子串「数学」全文索引必然落空。这里必须用 LIKE 兜底，不能一落空就返回空列表。
+    const hits = await pool.query(
+      "SELECT id FROM books WHERE search_vector @@ plainto_tsquery('simple', $1) ORDER BY id",
+      [keyword],
+    );
+    const ids = new Set<number>(hits.rows.map((h: { id: number }) => h.id));
+
+    // 转义 LIKE 通配符，避免用户输入 % 或 _ 时变成通配匹配
+    const escaped = keyword.replace(/[%_\\]/g, (ch) => `\\${ch}`);
+    const pattern = `%${escaped}%`;
+    const likeRows = await db.select({ id: books.id }).from(books).where(
+      or(
+        sql`${books.title} LIKE ${pattern} ESCAPE '\\'`,
+        sql`${books.author} LIKE ${pattern} ESCAPE '\\'`,
+        sql`${books.isbn} LIKE ${pattern} ESCAPE '\\'`,
+        sql`${books.callNumber} LIKE ${pattern} ESCAPE '\\'`,
+      ),
+    );
+    likeRows.forEach((r) => ids.add(r.id));
+
+    if (!ids.size) return [];
+    conditions.push(inArray(books.id, [...ids]));
   }
 
   if (conditions.length) {

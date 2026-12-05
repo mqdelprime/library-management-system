@@ -1,31 +1,16 @@
-<Slide style={{ background: '#FFFFFF', padding: 0 }} notes="各位老师好，我们汇报的题目是图书馆管理系统课程设计。这个项目从数据库设计开始，完成了读者端、管理端、预约借还闭环、自助机接口、统计报表和部署教程。今天我会围绕技术实现、评分点和实际问题解决来讲，最后说明我们已知的限制。">
-  <Box style={{ width: '100%', height: 84, background: '#1E4FA8', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 60, paddingRight: 60 }}>
-    <Text style={{ fontSize: 18, color: '#FFFFFF', fontWeight: 'bold', letterSpacing: 2 }}>数据库课程设计答辩</Text>
-    <Text style={{ fontSize: 14, color: '#E8EFF8', letterSpacing: 1 }}>Next.js · PostgreSQL · Library System</Text>
-  </Box>
-  <Box style={{ width: '100%', height: 636, background: '#F7F9FC', flexDirection: 'row', paddingLeft: 80, paddingRight: 70, paddingTop: 84, paddingBottom: 60 }}>
-    <Box style={{ width: 700, height: '100%', flexDirection: 'column', justifyContent: 'flex-start' }}>
-      <Text style={{ fontSize: 18, color: '#1E4FA8', letterSpacing: 4, fontWeight: 'bold' }}>COURSE DESIGN DEFENSE</Text>
-      <Text style={{ fontSize: 64, color: '#1A2230', fontWeight: 'bold', marginTop: 28, lineHeight: 1.15 }}>图书馆管理系统</Text>
-      <Text style={{ fontSize: 24, color: '#4A5568', marginTop: 16, letterSpacing: 1 }}>从需求设计到部署上线的完整闭环</Text>
-      <Box style={{ width: 120, height: 2, background: '#1E4FA8', marginTop: 36, marginBottom: 36 }} />
-      <Text style={{ fontSize: 20, color: '#1A2230', lineHeight: 1.6 }}>计算机与人工智能学院 · 计工本2401</Text>
-      <Text style={{ fontSize: 18, color: '#4A5568', marginTop: 12, lineHeight: 1.6 }}>汇报人：课程项目小组　　时间：2026年12月</Text>
-    </Box>
-    <Box style={{ width: 360, height: '100%', alignItems: 'flex-end', justifyContent: 'center' }}>
-      <svg width={360} height={360} viewBox='0 0 360 360'>
-        <rect x='42' y='38' width='276' height='284' rx='4' fill='none' stroke='#D6DCE5' strokeWidth='2' />
-        <rect x='72' y='72' width='216' height='14' fill='#1E4FA8' />
-        <rect x='72' y='108' width='180' height='10' fill='#3D7BD9' />
-        <rect x='72' y='138' width='210' height='10' fill='#D6DCE5' />
-        <rect x='72' y='180' width='26' height='104' fill='#0E3F8C' />
-        <rect x='106' y='164' width='26' height='120' fill='#1E4FA8' />
-        <rect x='140' y='176' width='26' height='108' fill='#3D7BD9' />
-        <rect x='174' y='152' width='26' height='132' fill='#0E3F8C' />
-        <rect x='208' y='188' width='26' height='96' fill='#1E4FA8' />
-        <rect x='242' y='170' width='26' height='114' fill='#3D7BD9' />
-        <line x1='72' y1='302' x2='288' y2='302' stroke='#1E4FA8' strokeWidth='2' />
-      </svg>
-    </Box>
-  </Box>
+<Slide style={{ background: '#0A0908', padding: 0 }} notes="各位老师好，我们汇报的题目是图书馆管理系统课程设计。这个项目从数据库设计开始，完成了读者端、管理端、预约借还闭环、自助机接口、统计报表和部署教程。今天我会围绕技术实现、评分点和实际问题解决来讲，最后说明我们已知的限制。">
+<Box style={{ width: '100%', height: 76, background: '#121110', borderBottom: '1px solid #3A332A', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 56, paddingRight: 56 }}><Box style={{ width: 240, flexDirection: 'row', alignItems: 'baseline', gap: 14 }}><Text style={{ fontSize: 22, color: '#C3A978', letterSpacing: 8 }}>图书馆</Text><Text style={{ fontSize: 9, color: '#8F7B54', letterSpacing: 4 }}>LIBRARY SYSTEM</Text></Box><Box style={{ width: 700, height: 40, flexDirection: 'row' }}><Box style={{ width: 112, height: 40, background: '#C3A978', borderLeft: '1px solid #3A332A', borderRight: 'none', justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 13, color: '#0A0908', letterSpacing: 3 }}>项目</Text></Box><Box style={{ width: 112, height: 40, background: 'transparent', borderLeft: '1px solid #3A332A', borderRight: 'none', justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 13, color: '#C3A978', letterSpacing: 3 }}>数据</Text></Box><Box style={{ width: 112, height: 40, background: 'transparent', borderLeft: '1px solid #3A332A', borderRight: 'none', justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 13, color: '#C3A978', letterSpacing: 3 }}>业务</Text></Box><Box style={{ width: 112, height: 40, background: 'transparent', borderLeft: '1px solid #3A332A', borderRight: 'none', justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 13, color: '#C3A978', letterSpacing: 3 }}>接口</Text></Box><Box style={{ width: 112, height: 40, background: 'transparent', borderLeft: '1px solid #3A332A', borderRight: 'none', justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 13, color: '#C3A978', letterSpacing: 3 }}>AI</Text></Box><Box style={{ width: 112, height: 40, background: 'transparent', borderLeft: '1px solid #3A332A', borderRight: '1px solid #3A332A', justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 13, color: '#C3A978', letterSpacing: 3 }}>总结</Text></Box></Box><Box style={{ width: 220, alignItems: 'flex-end' }}><Text style={{ fontSize: 11, color: '#8F7B54', letterSpacing: 2 }}>COURSE DEFENSE  /  01</Text></Box></Box>
+<Box style={{ width: '100%', height: 586, background: '#0A0908', paddingLeft: 80, paddingRight: 70, paddingTop: 70, paddingBottom: 50, flexDirection: 'row', justifyContent: 'space-between' }}><Box style={{ width: 660, flexDirection: 'column' }}><Text style={{ fontSize: 13, color: '#8F7B54', letterSpacing: 6 }}>COURSE DESIGN DEFENSE</Text><Text style={{ fontSize: 60, color: '#F2EDE3', marginTop: 26, letterSpacing: 4 }}>图书馆管理系统</Text><Text style={{ fontSize: 22, color: '#D4BB8C', marginTop: 18, letterSpacing: 2 }}>从需求设计到部署上线的完整闭环</Text><Box style={{ width: 130, height: 2, background: '#C3A978', marginTop: 40, marginBottom: 34 }}></Box><Text style={{ fontSize: 19, color: '#F2EDE3', lineHeight: 1.6 }}>计算机与人工智能学院 · 计工本2401</Text><Text style={{ fontSize: 17, color: '#A29B8E', marginTop: 10, lineHeight: 1.6 }}>汇报人：课程项目小组　　时间：2026年12月</Text></Box><Box style={{ width: 380, height: 380, alignItems: 'center', justifyContent: 'center' }}><svg width='380' height='380' viewBox='0 0 380 380'>
+      <rect x='40' y='34' width='300' height='312' fill='none' stroke='#3A332A' strokeWidth='1'/>
+      <rect x='72' y='66' width='236' height='18' fill='#C3A978'/>
+      <rect x='72' y='104' width='188' height='10' fill='#8F7B54'/>
+      <rect x='72' y='132' width='220' height='10' fill='#3A332A'/>
+      <rect x='86' y='188' width='28' height='108' fill='#8F7B54'/>
+      <rect x='124' y='172' width='28' height='124' fill='#C3A978'/>
+      <rect x='162' y='184' width='28' height='112' fill='#8F7B54'/>
+      <rect x='200' y='160' width='28' height='136' fill='#D4BB8C'/>
+      <rect x='238' y='196' width='28' height='100' fill='#8F7B54'/>
+      <line x1='72' y1='312' x2='308' y2='312' stroke='#C3A978' strokeWidth='1'/>
+    </svg></Box></Box>
+<Box style={{ width: '100%', height: 58, background: '#0A0908', borderTop: '1px solid #3A332A', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 56, paddingRight: 56 }}><Text style={{ fontSize: 11, color: '#8F7B54', letterSpacing: 3 }}>LIBRARY SYSTEM  ·  COURSE DESIGN DEFENSE</Text><Text style={{ fontSize: 13, color: '#C3A978', letterSpacing: 2 }}>01</Text></Box>
 </Slide>

@@ -1,46 +1,5 @@
-<Slide style={{ background: '#FFFFFF', padding: 0 }} notes="统计报表不是临时写几条 SQL，而是先建四个视图：v_hot_books 做热点排行，v_overdue 查当前逾期，v_category_stats 按分类汇总藏书与可借数，v_reader_active 做活跃读者排行。应用层直接查询这些视图，统计页只负责展示，所以 SQL 逻辑集中、页面之间口径一致。检索这块有一个真实踩坑：PostgreSQL 的全文索引用 simple 配置分中文短词效果不好，比如搜'数据库'匹配不到。我们的做法是先用 GIN 全文索引查，未命中就降级成 LIKE 模糊匹配，保证中文短词也能搜到。触发器会自动维护 search_vector，不用手工更新。这个取舍要讲清楚：这是课程项目在中文分词上的折中，真实系统应该接入中文分词插件或搜索引擎。">
-  <Box style={{ width: '100%', height: 80, background: '#1E4FA8', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 60, paddingRight: 60 }}>
-    <Text style={{ fontSize: 17, color: '#FFFFFF', fontWeight: 'bold', letterSpacing: 1 }}>04　接口与验证</Text>
-    <Text style={{ fontSize: 14, color: '#E8EFF8' }}>13 / 16</Text>
-  </Box>
-  <Box style={{ width: '100%', height: 580, background: '#F7F9FC', paddingLeft: 60, paddingRight: 60, paddingTop: 28, paddingBottom: 24, flexDirection: 'column' }}>
-    <Text style={{ fontSize: 34, color: '#1A2230', fontWeight: 'bold' }}>统计报表与检索：视图集中口径，索引兜住体验</Text>
-    <Box style={{ width: 1160, height: 2, background: '#1E4FA8', marginTop: 10, marginBottom: 16 }} />
-    <Box style={{ height: 268, flexDirection: 'row', gap: 14 }}>
-      <Box style={{ width: 620, height: 268, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 6, padding: 14, flexDirection: 'column' }}>
-        <Text style={{ fontSize: 19, color: '#0E3F8C', fontWeight: 'bold' }}>四个视图 → 统计页四块内容</Text>
-        <Box style={{ height: 8 }} />
-        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.5 }}>v_hot_books　　　 热点图书（borrow_count 降序）</Text>
-        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.5 }}>v_overdue　　　　当前逾期（在借且应还日期已过）</Text>
-        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.5 }}>v_category_stats 各分类藏书数与可借数</Text>
-        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.5 }}>v_reader_active　活跃读者排行</Text>
-        <Box style={{ marginTop: 'auto', height: 34, background: '#E8EFF8', borderRadius: 4, justifyContent: 'center', paddingLeft: 10 }}>
-          <Text style={{ fontSize: 16, color: '#0E3F8C', fontWeight: 'bold' }}>应用层通过 FROM v_xxx 真实查询</Text>
-        </Box>
-      </Box>
-      <Box style={{ width: 526, height: 268, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 6, padding: 14, flexDirection: 'column' }}>
-        <Text style={{ fontSize: 19, color: '#0E3F8C', fontWeight: 'bold' }}>中文检索的两级策略</Text>
-        <Box style={{ height: 10 }} />
-        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.45 }}>① books.search_vector + GIN 全文索引</Text>
-        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.45 }}>② 未命中 → 降级 LIKE 模糊匹配</Text>
-        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.45 }}>③ 触发器 trg_books_ai 自动维护索引</Text>
-        <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.45 }}>精确查询走唯一索引：条码、学号、ISBN</Text>
-        <Box style={{ marginTop: 'auto', height: 40, background: '#FFC107', borderRadius: 4, justifyContent: 'center', paddingLeft: 10 }}>
-          <Text style={{ fontSize: 16, color: '#3D2C00', fontWeight: 'bold' }}>中文短词分词效果有限，靠 LIKE 兜底</Text>
-        </Box>
-      </Box>
-    </Box>
-    <Box style={{ height: 124, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 6, marginTop: 14, padding: 14, flexDirection: 'column', gap: 6 }}>
-      <Text style={{ fontSize: 20, color: '#1A2230', fontWeight: 'bold' }}>为什么要建视图，而不是在页面里写聚合 SQL？</Text>
-      <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.35 }}>口径只有一处：热点、逾期、分类统计的定义改一次，所有页面同时生效。</Text>
-      <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.35 }}>页面变薄：统计页只做展示和筛选，复杂 JOIN、GROUP BY 留在数据库层。</Text>
-    </Box>
-    <Box style={{ height: 50, background: '#1E4FA8', borderRadius: 4, marginTop: 10, justifyContent: 'center', paddingLeft: 22 }}>
-      <Text style={{ fontSize: 17, color: '#FFFFFF', fontWeight: 'bold' }}>已知限制：真实系统应接入中文分词插件或搜索引擎，而不是靠 LIKE 兜底。</Text>
-    </Box>
-  </Box>
-  <Box style={{ width: '100%', height: 60, background: '#FFFFFF', borderTop: '1px solid #D6DCE5', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 60, paddingRight: 60 }}>
-    <Text style={{ fontSize: 14, color: '#4A5568' }}>图书馆管理系统 · 课程设计答辩</Text>
-    <Text style={{ fontSize: 14, color: '#1E4FA8' }}>13</Text>
-  </Box>
+<Slide style={{ background: '#0A0908', padding: 0 }} notes="统计报表不是临时写几条 SQL，而是先建四个视图：v_hot_books 做热点排行，v_overdue 查当前逾期，v_category_stats 按分类汇总藏书与可借数，v_reader_active 做活跃读者排行。应用层直接查询这些视图，统计页只负责展示，所以 SQL 逻辑集中、页面之间口径一致。检索这块有一个真实踩坑：PostgreSQL 的全文索引用 simple 配置分中文短词效果不好，比如搜'数据库'匹配不到。我们的做法是先用 GIN 全文索引查，未命中就降级成 LIKE 模糊匹配，保证中文短词也能搜到。触发器会自动维护 search_vector，不用手工更新。这个取舍要讲清楚：这是课程项目在中文分词上的折中，真实系统应该接入中文分词插件或搜索引擎。">
+<Box style={{ width: '100%', height: 76, background: '#121110', borderBottom: '1px solid #3A332A', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 56, paddingRight: 56 }}><Box style={{ width: 240, flexDirection: 'row', alignItems: 'baseline', gap: 14 }}><Text style={{ fontSize: 22, color: '#C3A978', letterSpacing: 8 }}>图书馆</Text><Text style={{ fontSize: 9, color: '#8F7B54', letterSpacing: 4 }}>LIBRARY SYSTEM</Text></Box><Box style={{ width: 700, height: 40, flexDirection: 'row' }}><Box style={{ width: 112, height: 40, background: 'transparent', borderLeft: '1px solid #3A332A', borderRight: 'none', justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 13, color: '#C3A978', letterSpacing: 3 }}>项目</Text></Box><Box style={{ width: 112, height: 40, background: 'transparent', borderLeft: '1px solid #3A332A', borderRight: 'none', justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 13, color: '#C3A978', letterSpacing: 3 }}>数据</Text></Box><Box style={{ width: 112, height: 40, background: 'transparent', borderLeft: '1px solid #3A332A', borderRight: 'none', justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 13, color: '#C3A978', letterSpacing: 3 }}>业务</Text></Box><Box style={{ width: 112, height: 40, background: '#C3A978', borderLeft: '1px solid #3A332A', borderRight: 'none', justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 13, color: '#0A0908', letterSpacing: 3 }}>接口</Text></Box><Box style={{ width: 112, height: 40, background: 'transparent', borderLeft: '1px solid #3A332A', borderRight: 'none', justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 13, color: '#C3A978', letterSpacing: 3 }}>AI</Text></Box><Box style={{ width: 112, height: 40, background: 'transparent', borderLeft: '1px solid #3A332A', borderRight: '1px solid #3A332A', justifyContent: 'center', alignItems: 'center' }}><Text style={{ fontSize: 13, color: '#C3A978', letterSpacing: 3 }}>总结</Text></Box></Box><Box style={{ width: 220, alignItems: 'flex-end' }}><Text style={{ fontSize: 11, color: '#8F7B54', letterSpacing: 2 }}>COURSE DEFENSE  /  13</Text></Box></Box>
+<Box style={{ width: '100%', height: 586, background: '#0A0908', paddingLeft: 56, paddingRight: 56, paddingTop: 32, paddingBottom: 26, flexDirection: 'column' }}><Text style={{ fontSize: 11, color: '#8F7B54', letterSpacing: 5 }}>04  STATS &amp; SEARCH</Text><Text style={{ fontSize: 36, color: '#F2EDE3', marginTop: 8, letterSpacing: 2 }}>统计报表与检索：视图集中口径，索引兜住体验</Text><Box style={{ width: '100%', height: 1, background: '#3A332A', marginTop: 14, marginBottom: 22 }}></Box><Box style={{ width: '100%', height: 258, flexDirection: 'row', gap: 16 }}><Box style={{ width: 600, height: 258, background: '#121110', border: '1px solid #3A332A', padding: 18, flexDirection: 'column', gap: 0 }}><Text style={{ fontSize: 12, color: '#C3A978', letterSpacing: 3 }}>四个视图 → 统计页四块内容</Text><Box style={{ height: 8 }}></Box><Text style={{ fontSize: 16, color: '#F2EDE3', lineHeight: 1.45 }}>v_hot_books　　　 热点图书</Text><Text style={{ fontSize: 16, color: '#F2EDE3', lineHeight: 1.45, marginTop: 6 }}>v_overdue　　　　当前逾期</Text><Text style={{ fontSize: 16, color: '#F2EDE3', lineHeight: 1.45, marginTop: 6 }}>v_category_stats 各分类藏书与可借数</Text><Text style={{ fontSize: 16, color: '#F2EDE3', lineHeight: 1.45, marginTop: 6 }}>v_reader_active　活跃读者排行</Text><Box style={{ height: 10 }}></Box><Text style={{ fontSize: 16, color: '#D4BB8C', lineHeight: 1.45 }}>应用层通过 FROM v_xxx 真实查询</Text></Box><Box style={{ width: 552, height: 258, background: '#121110', border: '1px solid #3A332A', padding: 18, flexDirection: 'column', gap: 0 }}><Text style={{ fontSize: 12, color: '#C3A978', letterSpacing: 3 }}>中文检索的两级策略</Text><Box style={{ height: 8 }}></Box><Text style={{ fontSize: 16, color: '#F2EDE3', lineHeight: 1.45 }}>① books.search_vector + GIN 全文索引</Text><Text style={{ fontSize: 16, color: '#F2EDE3', lineHeight: 1.45, marginTop: 6 }}>② 未命中 → 降级 LIKE 模糊匹配</Text><Text style={{ fontSize: 16, color: '#F2EDE3', lineHeight: 1.45, marginTop: 6 }}>③ 触发器自动维护索引</Text><Box style={{ height: 10 }}></Box><Text style={{ fontSize: 15, color: '#D4BB8C', lineHeight: 1.45 }}>simple 配置把中文整串当成一个词元；降级 LIKE 才能让「数学」搜到「数学分析」。</Text></Box></Box><Box style={{ height: 16 }}></Box><Box style={{ width: 1168, height: 126, background: '#121110', border: '1px solid #3A332A', padding: 16, flexDirection: 'column', gap: 0 }}><Text style={{ fontSize: 12, color: '#C3A978', letterSpacing: 3 }}>为什么建视图，而不是在页面里写聚合 SQL？</Text><Text style={{ fontSize: 17, color: '#F2EDE3', lineHeight: 1.45 }}>口径只有一处：热点、逾期、分类统计的定义改一次，所有页面同时生效。页面变薄：统计页只做展示，JOIN / GROUP BY 留在数据库层。</Text></Box></Box>
+<Box style={{ width: '100%', height: 58, background: '#0A0908', borderTop: '1px solid #3A332A', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 56, paddingRight: 56 }}><Text style={{ fontSize: 11, color: '#8F7B54', letterSpacing: 3 }}>LIBRARY SYSTEM  ·  COURSE DESIGN DEFENSE</Text><Text style={{ fontSize: 13, color: '#C3A978', letterSpacing: 2 }}>13</Text></Box>
 </Slide>

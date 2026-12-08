@@ -53,3 +53,6 @@ next-env.d.ts
 # 本地工具缓存
 .cache/
 .slidep/
+
+# 文档流水线中间产物
+/output/

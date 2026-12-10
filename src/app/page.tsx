@@ -33,6 +33,7 @@ const adminServices = [
   { no: "01", href: "/books", title: "图书管理", desc: "维护书目与单册状态，单本新增入口在页内" },
   { no: "02", href: "/borrow", title: "借阅办理", desc: "办理人工借还、查询流水与逾期记录" },
   { no: "03", href: "/reserve/manage", title: "预约管理", desc: "处理预约取消、取书确认与过期释放" },
+  { no: "04", href: "/backup", title: "备份还原", desc: "整库导出 SQL 快照，一键覆盖恢复，无需命令行" },
 ];
 
 async function HomeServices() {

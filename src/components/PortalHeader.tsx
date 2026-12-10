@@ -17,6 +17,7 @@ const adminNav = [
   { href: "/borrow", label: "借阅办理" },
   { href: "/reserve/manage", label: "预约管理" },
   { href: "/stats", label: "统计报表" },
+  { href: "/backup", label: "备份还原" },
 ];
 
 type UserInfo = { username: string; role: string } | null;
